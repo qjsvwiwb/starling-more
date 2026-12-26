@@ -1,0 +1,21 @@
+name: free-arm64-apk
+on: workflow_dispatch
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - run: bash build-starling.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: starling-apk-arm64
+          path: source/target/android/starling-*.apk
+          if-no-files-found: error
